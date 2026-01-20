@@ -1,0 +1,40 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: interview-guide
+  datasource:
+    url: jdbc:postgresql://localhost:5432/interview_guide
+    username: postgres
+    password: password
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  ai:
+    openai:
+      api-key: sk-7d08612ff6184f3cb6cee96310fa24cd
+      base-url: https://api.deepseek.com
+      chat:
+        options:
+          model: deepseek-chat
+
+# File Storage Configuration
+app:
+  storage:
+    type: local # or s3
+    local:
+      path: ./uploads
+    s3:
+      bucket: interview-guide-bucket
+      region: us-east-1
+      access-key: ${AWS_ACCESS_KEY_ID:dummy}
+      secret-key: ${AWS_SECRET_ACCESS_KEY:dummy}
