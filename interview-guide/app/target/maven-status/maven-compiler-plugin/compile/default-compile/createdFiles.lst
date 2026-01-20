@@ -2,6 +2,7 @@ interview\guide\infrastructure\file\DocumentParseService.class
 interview\guide\modules\resume\service\ResumeService.class
 interview\guide\modules\interview\InterviewController.class
 interview\guide\modules\resume\model\Resume.class
+interview\guide\modules\resume\model\ResumeStatus.class
 interview\guide\infrastructure\file\FileStorageService.class
 interview\guide\modules\knowledgebase\KnowledgeBaseController.class
 interview\guide\modules\resume\repository\ResumeRepository.class
@@ -9,8 +10,13 @@ interview\guide\common\config\CorsConfig.class
 interview\guide\infrastructure\file\LocalFileStorageService.class
 interview\guide\common\exception\GlobalExceptionHandler.class
 interview\guide\modules\resume\service\ResumeGradingService.class
+interview\guide\modules\resume\mq\ResumeAnalysisConsumer.class
+interview\guide\common\config\RedisStreamConfig.class
+interview\guide\modules\knowledgebase\service\RagService.class
+interview\guide\modules\knowledgebase\service\KnowledgeBaseService.class
 interview\guide\infrastructure\redis\RedisService.class
 interview\guide\common\result\Result.class
 interview\guide\App.class
 interview\guide\modules\knowledgebase\RagChatController.class
+interview\guide\common\config\AiConfig.class
 interview\guide\modules\resume\ResumeController.class

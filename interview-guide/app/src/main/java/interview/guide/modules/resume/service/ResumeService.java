@@ -15,6 +15,9 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.util.Map;
 
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
+
 @Service
 @Slf4j
 @RequiredArgsConstructor
@@ -43,11 +46,16 @@ public class ResumeService {
             
             Resume savedResume = resumeRepository.save(resume);
             
-            // 3. Send message to Redis Stream
-            redisService.sendStreamMessage(RedisStreamConfig.STREAM_KEY_RESUME_ANALYSIS, 
-                    Map.of("resumeId", String.valueOf(savedResume.getId())));
+            // 3. Send message to Redis Stream AFTER transaction commit
+            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                @Override
+                public void afterCommit() {
+                    redisService.sendStreamMessage(RedisStreamConfig.STREAM_KEY_RESUME_ANALYSIS, 
+                            Map.of("resumeId", String.valueOf(savedResume.getId())));
+                    log.info("Resume analysis task queued for resumeId: {}", savedResume.getId());
+                }
+            });
             
-            log.info("Resume analysis task queued for resumeId: {}", savedResume.getId());
             return savedResume.getId();
 
         } catch (Exception e) {

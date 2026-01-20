@@ -26,6 +26,12 @@ spring:
       chat:
         options:
           model: deepseek-chat
+    vectorstore:
+      pgvector:
+        index-type: HNSW
+        dimension: 1536
+        distance-type: COSINE_DISTANCE
+        initialize-schema: true
 
 # File Storage Configuration
 app:

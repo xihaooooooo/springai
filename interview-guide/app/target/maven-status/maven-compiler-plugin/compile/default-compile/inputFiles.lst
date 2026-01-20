@@ -5,12 +5,14 @@ D:\trae\springai\interview-guide\app\src\main\java\interview\guide\App.java
 D:\trae\springai\interview-guide\app\src\main\java\interview\guide\infrastructure\redis\RedisService.java
 D:\trae\springai\interview-guide\app\src\main\java\interview\guide\infrastructure\file\DocumentParseService.java
 D:\trae\springai\interview-guide\app\src\main\java\interview\guide\common\config\AiConfig.java
+D:\trae\springai\interview-guide\app\src\main\java\interview\guide\modules\knowledgebase\service\RagService.java
 D:\trae\springai\interview-guide\app\src\main\java\interview\guide\modules\interview\InterviewController.java
 D:\trae\springai\interview-guide\app\src\main\java\interview\guide\infrastructure\file\LocalFileStorageService.java
 D:\trae\springai\interview-guide\app\src\main\java\interview\guide\modules\resume\service\ResumeService.java
 D:\trae\springai\interview-guide\app\src\main\java\interview\guide\infrastructure\file\FileStorageService.java
 D:\trae\springai\interview-guide\app\src\main\java\interview\guide\modules\resume\repository\ResumeRepository.java
 D:\trae\springai\interview-guide\app\src\main\java\interview\guide\common\result\Result.java
+D:\trae\springai\interview-guide\app\src\main\java\interview\guide\modules\knowledgebase\service\KnowledgeBaseService.java
 D:\trae\springai\interview-guide\app\src\main\java\interview\guide\modules\knowledgebase\RagChatController.java
 D:\trae\springai\interview-guide\app\src\main\java\interview\guide\modules\resume\ResumeController.java
 D:\trae\springai\interview-guide\app\src\main\java\interview\guide\modules\resume\mq\ResumeAnalysisConsumer.java
