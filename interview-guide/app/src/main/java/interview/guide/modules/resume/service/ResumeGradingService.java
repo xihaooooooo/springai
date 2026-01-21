@@ -43,8 +43,8 @@ public class ResumeGradingService {
 
     private Flux<String> analyzeWithRag(String resumeContent, boolean streaming) {
         try {
-            // 1. Extract keywords/summary from resume to query vector store (Simplified: use first 500 chars)
-            // In a real app, we might ask AI to extract "Job Intentions" or "Key Skills" first.
+            // 1. 从简历中提取关键词/摘要以查询向量数据库 (简化版: 使用前 500 个字符)
+            // 在实际应用中，我们可能会先要求 AI 提取“求职意向”或“关键技能”。
             String query = resumeContent.length() > 500 ? resumeContent.substring(0, 500) : resumeContent;
             
             System.out.println("Searching knowledge base for relevant context...");

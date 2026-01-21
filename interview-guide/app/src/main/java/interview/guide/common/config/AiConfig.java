@@ -9,13 +9,13 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class AiConfig {
 
-    // Aliyun/DashScope ChatClient (Auto-configured by spring-ai-alibaba-starter-dashscope)
+    // 阿里云/DashScope ChatClient (由 spring-ai-alibaba-starter-dashscope 自动配置)
     @Bean(name = "aliyunChatClient")
     public ChatClient aliyunChatClient(DashScopeChatModel dashScopeChatModel) {
         return ChatClient.builder(dashScopeChatModel).build();
     }
 
-    // DeepSeek ChatClient (Auto-configured by spring-ai-starter-model-openai using spring.ai.openai properties)
+    // DeepSeek ChatClient (由 spring-ai-starter-model-openai 使用 spring.ai.openai 属性自动配置)
     @Bean(name = "deepseekChatClient")
     public ChatClient deepseekChatClient(OpenAiChatModel openAiChatModel) {
         return ChatClient.builder(openAiChatModel).build();

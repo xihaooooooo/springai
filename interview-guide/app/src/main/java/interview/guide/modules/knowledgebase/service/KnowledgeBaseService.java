@@ -28,11 +28,11 @@ public class KnowledgeBaseService {
 
     public void processDocument(MultipartFile file) {
         try {
-            // 1. Upload file
+            // 1. 上传文件
             String filePath = fileStorageService.upload(file);
             log.info("File uploaded to: {}", filePath);
 
-            // 2. Parse content using Tika
+            // 2. 使用 Tika 解析内容
             String content;
             try (InputStream inputStream = file.getInputStream()) {
                 content = parseContent(inputStream);
@@ -44,14 +44,14 @@ public class KnowledgeBaseService {
             }
             log.info("Parsed content length: {} chars", content.length());
 
-            // 3. Create Document
+            // 3. 创建文档
             Document document = new Document(content, Map.of(
                     "source", filePath,
                     "filename", file.getOriginalFilename() != null ? file.getOriginalFilename() : "unknown"
             ));
 
-            // 4. Split document
-            // Default: chunkSize=800, minChunkSizeChars=350, minChunkLengthToEmbed=5, maxNumChunks=10000, keepSeparator=true
+            // 4. 分割文档
+            // 默认: chunkSize=800, minChunkSizeChars=350, minChunkLengthToEmbed=5, maxNumChunks=10000, keepSeparator=true
             TokenTextSplitter splitter = new TokenTextSplitter();
             List<Document> splitDocuments = splitter.apply(Collections.singletonList(document));
 
@@ -60,7 +60,7 @@ public class KnowledgeBaseService {
                 return;
             }
 
-            // 5. Store in VectorStore
+            // 5. 存储到向量数据库
             vectorStore.add(splitDocuments);
             log.info("Stored {} document chunks to VectorStore", splitDocuments.size());
 
@@ -72,7 +72,7 @@ public class KnowledgeBaseService {
 
     private String parseContent(InputStream inputStream) throws Exception {
         AutoDetectParser parser = new AutoDetectParser();
-        // Set write limit to -1 (unlimited) to avoid exceptions on large files
+        // 将写入限制设置为 -1 (无限)，以避免大文件异常
         BodyContentHandler handler = new BodyContentHandler(-1);
         Metadata metadata = new Metadata();
         parser.parse(inputStream, handler, metadata, new ParseContext());

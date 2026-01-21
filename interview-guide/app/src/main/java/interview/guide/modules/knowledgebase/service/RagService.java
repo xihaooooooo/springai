@@ -27,8 +27,8 @@ public class RagService {
     public Flux<String> chat(String query) {
         log.info("Received RAG query: {}", query);
 
-        // 1. Retrieve relevant documents
-        // Retrieve top 3 most similar document chunks
+        // 1. 检索相关文档
+        // 检索前 3 个最相似的文档块
         List<Document> similarDocuments = vectorStore.similaritySearch(
                 SearchRequest.builder()
                         .query(query)
@@ -42,7 +42,7 @@ public class RagService {
                 .map(doc -> doc.getText())
                 .collect(Collectors.joining("\n\n"));
 
-        // 2. Construct Prompt
+        // 2. 构建提示词
         String systemPrompt = """
                 You are an intelligent assistant for an Interview Guide system.
                 Use the following context to answer the user's question.
@@ -52,7 +52,7 @@ public class RagService {
                 {context}
                 """;
         
-        // 3. Call AI with streaming
+        // 3. 流式调用 AI
         return chatClient.prompt()
                 .system(s -> s.text(systemPrompt).param("context", context))
                 .user(query)

@@ -46,10 +46,10 @@ spring:
           initialize-schema: true
           table-name: vector_store
 
-# File Storage Configuration
+# 文件存储配置
 app:
   storage:
-    type: local # or s3
+    type: local # 或 s3
     local:
       path: ./uploads
     s3:

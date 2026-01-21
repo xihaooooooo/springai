@@ -59,14 +59,14 @@ public class ResumeAnalysisConsumer implements StreamListener<String, ObjectReco
 
         try {
             log.info("Starting async analysis for resume: {}", resumeId);
-            // Update status to PROCESSING
+            // 更新状态为处理中
             resume.setStatus(ResumeStatus.PROCESSING);
             resumeRepository.save(resume);
 
-            // 1. Parse content (if missing)
+            // 1. 解析内容 (如果缺失)
             String content = resume.getContent();
             if (content == null || content.isEmpty()) {
-                // Download file from storage
+                // 从存储中下载文件
                 try (InputStream inputStream = fileStorageService.download(resume.getFileUrl())) {
                     if (inputStream == null) {
                         throw new RuntimeException("File not found in storage: " + resume.getFileUrl());
@@ -76,14 +76,14 @@ public class ResumeAnalysisConsumer implements StreamListener<String, ObjectReco
                 }
             }
             
-            // 2. AI Analysis (Streaming with periodic updates)
+            // 2. AI 分析 (流式处理并定期更新)
             StringBuilder fullContent = new StringBuilder();
             long[] lastUpdateTime = {System.currentTimeMillis()};
             
             resumeGradingService.analyzeStream(content)
                 .doOnNext(token -> {
                     fullContent.append(token);
-                    // Update DB every 1 second or every 50 tokens
+                    // 每 1 秒或每 50 个 token 更新一次数据库
                     long currentTime = System.currentTimeMillis();
                     if (currentTime - lastUpdateTime[0] > 1000) {
                         resume.setAnalysisResult(fullContent.toString());
@@ -91,12 +91,12 @@ public class ResumeAnalysisConsumer implements StreamListener<String, ObjectReco
                         lastUpdateTime[0] = currentTime;
                     }
                 })
-                .blockLast(); // Wait for completion
+                .blockLast(); // 等待完成
             
-            // Final update
+            // 最终更新
             resume.setAnalysisResult(fullContent.toString());
             
-            // 3. Mark as COMPLETED
+            // 3. 标记为已完成
             resume.setStatus(ResumeStatus.COMPLETED);
             resumeRepository.save(resume);
             
