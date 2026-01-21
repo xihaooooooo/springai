@@ -76,9 +76,25 @@ public class ResumeAnalysisConsumer implements StreamListener<String, ObjectReco
                 }
             }
             
-            // 2. AI Analysis
-            String analysisResult = resumeGradingService.analyze(content);
-            resume.setAnalysisResult(analysisResult);
+            // 2. AI Analysis (Streaming with periodic updates)
+            StringBuilder fullContent = new StringBuilder();
+            long[] lastUpdateTime = {System.currentTimeMillis()};
+            
+            resumeGradingService.analyzeStream(content)
+                .doOnNext(token -> {
+                    fullContent.append(token);
+                    // Update DB every 1 second or every 50 tokens
+                    long currentTime = System.currentTimeMillis();
+                    if (currentTime - lastUpdateTime[0] > 1000) {
+                        resume.setAnalysisResult(fullContent.toString());
+                        resumeRepository.save(resume);
+                        lastUpdateTime[0] = currentTime;
+                    }
+                })
+                .blockLast(); // Wait for completion
+            
+            // Final update
+            resume.setAnalysisResult(fullContent.toString());
             
             // 3. Mark as COMPLETED
             resume.setStatus(ResumeStatus.COMPLETED);

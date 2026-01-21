@@ -33,7 +33,16 @@ public class KnowledgeBaseService {
             log.info("File uploaded to: {}", filePath);
 
             // 2. Parse content using Tika
-            String content = parseContent(file.getInputStream());
+            String content;
+            try (InputStream inputStream = file.getInputStream()) {
+                content = parseContent(inputStream);
+            }
+
+            if (content == null || content.trim().isEmpty()) {
+                log.warn("Parsed content is empty for file: {}", file.getOriginalFilename());
+                throw new RuntimeException("Parsed content is empty");
+            }
+            log.info("Parsed content length: {} chars", content.length());
 
             // 3. Create Document
             Document document = new Document(content, Map.of(
@@ -45,6 +54,11 @@ public class KnowledgeBaseService {
             // Default: chunkSize=800, minChunkSizeChars=350, minChunkLengthToEmbed=5, maxNumChunks=10000, keepSeparator=true
             TokenTextSplitter splitter = new TokenTextSplitter();
             List<Document> splitDocuments = splitter.apply(Collections.singletonList(document));
+
+            if (splitDocuments.isEmpty()) {
+                log.warn("No documents generated after splitting. Content might be too short or filtered out.");
+                return;
+            }
 
             // 5. Store in VectorStore
             vectorStore.add(splitDocuments);

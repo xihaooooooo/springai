@@ -1,37 +1,23 @@
 package interview.guide.common.config;
 
+import com.alibaba.cloud.ai.dashscope.chat.DashScopeChatModel;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.openai.OpenAiChatModel;
-import org.springframework.ai.openai.OpenAiChatOptions;
-import org.springframework.ai.openai.api.OpenAiApi;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class AiConfig {
 
-    @Value("${spring.ai.openai.api-key}")
-    private String apiKey;
-
-    @Value("${spring.ai.openai.base-url}")
-    private String baseUrl;
-
-    @Bean
-    public OpenAiApi openAiApi() {
-        return new OpenAiApi(baseUrl, apiKey);
+    // Aliyun/DashScope ChatClient (Auto-configured by spring-ai-alibaba-starter-dashscope)
+    @Bean(name = "aliyunChatClient")
+    public ChatClient aliyunChatClient(DashScopeChatModel dashScopeChatModel) {
+        return ChatClient.builder(dashScopeChatModel).build();
     }
 
-    @Bean
-    public OpenAiChatModel openAiChatModel(OpenAiApi openAiApi) {
-        return new OpenAiChatModel(openAiApi, OpenAiChatOptions.builder()
-                .withModel("deepseek-chat")
-                .withTemperature(0.7)
-                .build());
-    }
-
-    @Bean
-    public ChatClient chatClient(OpenAiChatModel openAiChatModel) {
+    // DeepSeek ChatClient (Auto-configured by spring-ai-starter-model-openai using spring.ai.openai properties)
+    @Bean(name = "deepseekChatClient")
+    public ChatClient deepseekChatClient(OpenAiChatModel openAiChatModel) {
         return ChatClient.builder(openAiChatModel).build();
     }
 }

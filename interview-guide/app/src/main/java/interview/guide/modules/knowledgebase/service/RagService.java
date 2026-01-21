@@ -13,12 +13,16 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
-@RequiredArgsConstructor
 @Slf4j
 public class RagService {
 
     private final ChatClient chatClient;
     private final VectorStore vectorStore;
+
+    public RagService(@org.springframework.beans.factory.annotation.Qualifier("aliyunChatClient") ChatClient chatClient, VectorStore vectorStore) {
+        this.chatClient = chatClient;
+        this.vectorStore = vectorStore;
+    }
 
     public Flux<String> chat(String query) {
         log.info("Received RAG query: {}", query);
@@ -26,13 +30,16 @@ public class RagService {
         // 1. Retrieve relevant documents
         // Retrieve top 3 most similar document chunks
         List<Document> similarDocuments = vectorStore.similaritySearch(
-                SearchRequest.query(query).withTopK(3)
+                SearchRequest.builder()
+                        .query(query)
+                        .topK(3)
+                        .build()
         );
         
         log.info("Found {} relevant documents", similarDocuments.size());
 
         String context = similarDocuments.stream()
-                .map(Document::getContent)
+                .map(doc -> doc.getText())
                 .collect(Collectors.joining("\n\n"));
 
         // 2. Construct Prompt

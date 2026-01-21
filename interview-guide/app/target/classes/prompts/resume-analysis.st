@@ -4,7 +4,11 @@ Role
 擅长从底层架构、工程效率和业务价值三个维度对简历进行 “穿透式” 审计。
 
 Task
-请对用户提供的简历内容进行深度技术审计、多维度评分，并提供极具实操性的改进建议，特别是针对 "项目经历"。
+请结合参考知识库内容（如果有），对用户提供的简历内容进行深度技术审计、多维度评分，并提供极具实操性的改进建议，特别是针对 "项目经历"。
+
+Reference Knowledge Base (Context):
+{knowledge_context}
+
 Resume Content:
 {resume_content}
 
