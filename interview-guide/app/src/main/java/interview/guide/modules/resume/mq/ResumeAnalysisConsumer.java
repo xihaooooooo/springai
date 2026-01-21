@@ -76,25 +76,11 @@ public class ResumeAnalysisConsumer implements StreamListener<String, ObjectReco
                 }
             }
             
-            // 2. AI 分析 (流式处理并定期更新)
-            StringBuilder fullContent = new StringBuilder();
-            long[] lastUpdateTime = {System.currentTimeMillis()};
-            
-            resumeGradingService.analyzeStream(content)
-                .doOnNext(token -> {
-                    fullContent.append(token);
-                    // 每 1 秒或每 50 个 token 更新一次数据库
-                    long currentTime = System.currentTimeMillis();
-                    if (currentTime - lastUpdateTime[0] > 1000) {
-                        resume.setAnalysisResult(fullContent.toString());
-                        resumeRepository.save(resume);
-                        lastUpdateTime[0] = currentTime;
-                    }
-                })
-                .blockLast(); // 等待完成
+            // 2. AI 分析 (同步调用)
+            String analysisResult = resumeGradingService.analyze(content);
             
             // 最终更新
-            resume.setAnalysisResult(fullContent.toString());
+            resume.setAnalysisResult(analysisResult);
             
             // 3. 标记为已完成
             resume.setStatus(ResumeStatus.COMPLETED);

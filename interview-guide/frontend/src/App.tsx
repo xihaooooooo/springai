@@ -107,13 +107,13 @@ function Layout() {
                     <h3 className="font-bold text-lg mb-2 text-gray-800">AI 模拟面试</h3>
                     <p className="text-sm text-gray-500">即将推出：基于简历的个性化模拟面试。</p>
                   </div>
-                  <div className="p-6 rounded-xl border border-gray-200 bg-gray-50 opacity-60 cursor-not-allowed">
-                    <div className="w-12 h-12 bg-green-100 text-green-600 rounded-lg flex items-center justify-center mb-4">
+                  <Link to="/knowledge" className="group p-6 rounded-xl border border-gray-200 hover:border-green-200 hover:shadow-md transition-all duration-300 bg-gradient-to-br from-white to-gray-50">
+                    <div className="w-12 h-12 bg-green-100 text-green-600 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                       <BookOpen size={24} />
                     </div>
                     <h3 className="font-bold text-lg mb-2 text-gray-800">知识库问答</h3>
-                    <p className="text-sm text-gray-500">即将推出：RAG 增强的面试题库问答。</p>
-                  </div>
+                    <p className="text-sm text-gray-500">RAG 增强的面试题库问答，支持文档上传与实时对话。</p>
+                  </Link>
                 </div>
               </div>
             } />
